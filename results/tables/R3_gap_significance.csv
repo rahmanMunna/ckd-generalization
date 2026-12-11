@@ -1,0 +1,9 @@
+direction,feature_set,metric,mean internal,mean external,mean drop,models with a drop,Wilcoxon p (paired over 7 models)
+UCI -> NHANES,FS-15 (all shared),AUC,0.9845,0.7043,0.2802,7,0.0156
+UCI -> NHANES,FS-15 (all shared),acc,0.9559,0.6047,0.3512,7,0.0156
+UCI -> NHANES,"FS-13 (no sc, bu)",AUC,0.9821,0.6897,0.2925,7,0.0156
+UCI -> NHANES,"FS-13 (no sc, bu)",acc,0.9507,0.5436,0.4071,7,0.0156
+NHANES -> UCI,FS-15 (all shared),AUC,0.7815,0.9107,-0.1293,0,0.0156
+NHANES -> UCI,FS-15 (all shared),acc,0.7941,0.8582,-0.0641,0,0.0156
+NHANES -> UCI,"FS-13 (no sc, bu)",AUC,0.7395,0.8321,-0.0926,0,0.0156
+NHANES -> UCI,"FS-13 (no sc, bu)",acc,0.7462,0.7496,-0.0035,3,0.9375

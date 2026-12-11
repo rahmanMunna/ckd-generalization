@@ -1,0 +1,11 @@
+,value
+random seed,42
+outer CV folds,5
+CV repeats (UCI),3
+CV repeats (NHANES),1
+bootstrap resamples,1000
+decision threshold,0.5
+GWO wolves,10
+GWO iterations,15
+GWO inner validation folds,3
+GWO fitness,(1 - F1) + 0.1 x LogLoss

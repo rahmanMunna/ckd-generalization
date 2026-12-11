@@ -1,0 +1,16 @@
+feature,meaning,unit,NHANES source,in FS-13
+age,age,years,RIDAGEYR,yes
+bp,diastolic blood pressure,mmHg,mean BPXDI1-4,yes
+bgr,blood glucose,mg/dL,LBXSGL,yes
+bu,blood urea,mg/dL,LBXSBU x 2.14,no
+sc,serum creatinine,mg/dL,LBXSCR,no
+sod,sodium,mEq/L,LBXSNASI,yes
+pot,potassium,mEq/L,LBXSKSI,yes
+hemo,haemoglobin,g/dL,LBXHGB,yes
+pcv,packed cell volume / haematocrit,%,LBXHCT,yes
+wbcc,white blood cell count,cells/mm3,LBXWBCSI x 1000,yes
+rbcc,red blood cell count,million/mm3,LBXRBCSI,yes
+htn,hypertension,0/1,BPQ020,yes
+dm,diabetes mellitus,0/1,DIQ010,yes
+cad,coronary artery disease,0/1,MCQ160C,yes
+ane,anaemia,0/1,MCQ053,yes

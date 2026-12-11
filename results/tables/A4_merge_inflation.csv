@@ -1,0 +1,12 @@
+,,accuracy,accuracy,auc,auc
+,,mean,std,mean,std
+model,setting,,,,
+KNN,1. UCI 336 alone,0.9767,0.0163,0.9993,0.0026
+KNN,"2. Merged, random folds",0.9878,0.0094,0.9995,0.0018
+KNN,"3. Merged, duplicates grouped",0.9844,0.0133,0.9978,0.0039
+LR,1. UCI 336 alone,0.99,0.0097,1.0,0.0
+LR,"2. Merged, random folds",0.9922,0.0059,0.9999,0.0001
+LR,"3. Merged, duplicates grouped",0.9911,0.0067,0.9999,0.0002
+RF,1. UCI 336 alone,0.9975,0.0052,1.0,0.0
+RF,"2. Merged, random folds",0.9983,0.0047,1.0,0.0
+RF,"3. Merged, duplicates grouped",0.9961,0.0062,1.0,0.0

@@ -1,0 +1,43 @@
+feature_set,model,subgroup,n,proportion correct
+FS-15 (all shared),LR,eGFR<60 (reduced function),411,0.7397
+FS-15 (all shared),LR,"ACR>=30 only (albuminuria, eGFR>=60)",528,0.6023
+FS-15 (all shared),LR,not-CKD (specificity),4124,0.6341
+FS-15 (all shared),DT,eGFR<60 (reduced function),411,0.7056
+FS-15 (all shared),DT,"ACR>=30 only (albuminuria, eGFR>=60)",528,0.6364
+FS-15 (all shared),DT,not-CKD (specificity),4124,0.5987
+FS-15 (all shared),RF,eGFR<60 (reduced function),411,0.8954
+FS-15 (all shared),RF,"ACR>=30 only (albuminuria, eGFR>=60)",528,0.733
+FS-15 (all shared),RF,not-CKD (specificity),4124,0.5167
+FS-15 (all shared),XGB,eGFR<60 (reduced function),411,0.7518
+FS-15 (all shared),XGB,"ACR>=30 only (albuminuria, eGFR>=60)",528,0.4981
+FS-15 (all shared),XGB,not-CKD (specificity),4124,0.6833
+FS-15 (all shared),SVM,eGFR<60 (reduced function),411,0.9148
+FS-15 (all shared),SVM,"ACR>=30 only (albuminuria, eGFR>=60)",528,0.8163
+FS-15 (all shared),SVM,not-CKD (specificity),4124,0.444
+FS-15 (all shared),KNN,eGFR<60 (reduced function),411,0.8248
+FS-15 (all shared),KNN,"ACR>=30 only (albuminuria, eGFR>=60)",528,0.6667
+FS-15 (all shared),KNN,not-CKD (specificity),4124,0.5645
+FS-15 (all shared),GWO-Ens,eGFR<60 (reduced function),411,0.7762
+FS-15 (all shared),GWO-Ens,"ACR>=30 only (albuminuria, eGFR>=60)",528,0.6439
+FS-15 (all shared),GWO-Ens,not-CKD (specificity),4124,0.6081
+"FS-13 (no sc, bu)",LR,eGFR<60 (reduced function),411,0.7397
+"FS-13 (no sc, bu)",LR,"ACR>=30 only (albuminuria, eGFR>=60)",528,0.6155
+"FS-13 (no sc, bu)",LR,not-CKD (specificity),4124,0.6062
+"FS-13 (no sc, bu)",DT,eGFR<60 (reduced function),411,0.8808
+"FS-13 (no sc, bu)",DT,"ACR>=30 only (albuminuria, eGFR>=60)",528,0.7841
+"FS-13 (no sc, bu)",DT,not-CKD (specificity),4124,0.4197
+"FS-13 (no sc, bu)",RF,eGFR<60 (reduced function),411,0.9002
+"FS-13 (no sc, bu)",RF,"ACR>=30 only (albuminuria, eGFR>=60)",528,0.822
+"FS-13 (no sc, bu)",RF,not-CKD (specificity),4124,0.4062
+"FS-13 (no sc, bu)",XGB,eGFR<60 (reduced function),411,0.7178
+"FS-13 (no sc, bu)",XGB,"ACR>=30 only (albuminuria, eGFR>=60)",528,0.6117
+"FS-13 (no sc, bu)",XGB,not-CKD (specificity),4124,0.5834
+"FS-13 (no sc, bu)",SVM,eGFR<60 (reduced function),411,0.927
+"FS-13 (no sc, bu)",SVM,"ACR>=30 only (albuminuria, eGFR>=60)",528,0.8466
+"FS-13 (no sc, bu)",SVM,not-CKD (specificity),4124,0.4103
+"FS-13 (no sc, bu)",KNN,eGFR<60 (reduced function),411,0.854
+"FS-13 (no sc, bu)",KNN,"ACR>=30 only (albuminuria, eGFR>=60)",528,0.7481
+"FS-13 (no sc, bu)",KNN,not-CKD (specificity),4124,0.5029
+"FS-13 (no sc, bu)",GWO-Ens,eGFR<60 (reduced function),411,0.8516
+"FS-13 (no sc, bu)",GWO-Ens,"ACR>=30 only (albuminuria, eGFR>=60)",528,0.7367
+"FS-13 (no sc, bu)",GWO-Ens,not-CKD (specificity),4124,0.4966

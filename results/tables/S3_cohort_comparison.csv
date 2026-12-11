@@ -1,0 +1,15 @@
+,UCI (India),NHANES (USA)
+n,400,5063
+CKD n,250,939
+CKD %,62.5,18.5
+age range,2-90,18-80
+age median CKD / not,59.0 / 46.0,66.0 / 47.0
+sc median CKD / not,2.2 / 0.9,1.0 / 0.8
+hemo median CKD / not,10.9 / 15.0,13.6 / 14.1
+bu median CKD / not,53.0 / 33.0,38.5 / 27.8
+bp median CKD / not,80.0 / 70.0,72.0 / 72.7
+bgr median CKD / not,143.5 / 107.5,100.0 / 92.0
+htn % yes,36.9,36.5
+dm % yes,34.4,15.7
+cad % yes,8.5,4.7
+ane % yes,15.0,5.0

@@ -1,0 +1,7 @@
+,count
+UCI 857 patients,200
+identical to >=1 UCI 336 patient (all 23 features),190
+identical to exactly one UCI 336 patient,188
+same CKD label as their UCI 336 match,190
+differ from closest UCI 336 patient by only 1 feature,10
+baseline: UCI 336 patients identical to ANOTHER UCI 336 patient,15

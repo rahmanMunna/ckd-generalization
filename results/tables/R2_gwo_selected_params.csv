@@ -1,0 +1,5 @@
+train_on,feature_set,max_depth,min_samples_split,min_samples_leaf,criterion,C,w
+UCI (India),FS-15 (all shared),9,11,1,gini,4.8701,0.2493
+UCI (India),"FS-13 (no sc, bu)",13,6,1,gini,4.8386,0.4564
+NHANES (USA),FS-15 (all shared),11,20,8,gini,1.5386,0.304
+NHANES (USA),"FS-13 (no sc, bu)",15,6,7,gini,39.1829,0.2534
