@@ -1,0 +1,5 @@
+comparison,metric,mean A,mean B,mean difference,max |difference| (any model),Wilcoxon p (7 models),Wilcoxon p (105 model-folds)
+ALL-24 vs FS-15,AUC,0.9968,0.9845,0.0123,0.0333,0.0156,5.65e-17
+ALL-24 vs FS-15,Accuracy,0.9857,0.956,0.0298,0.04,0.0156,1.73e-17
+FS-15 vs FS-13,AUC,0.9845,0.9821,0.0024,0.0045,0.0156,2.58e-02
+FS-15 vs FS-13,Accuracy,0.956,0.9507,0.0052,0.0108,0.0156,2.26e-03

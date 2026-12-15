@@ -1,0 +1,25 @@
+feature,type,raw values,in FS-15 (shared with NHANES),missing %
+age,numeric,"11, 12, 14, 15, 17, 19 ...",yes,2.2
+bp,numeric,"100, 110, 120, 140, 180, 50 ...",yes,3.0
+sg,ordinal,"1.005, 1.010, 1.015, 1.020, 1.025, ?",no,11.8
+al,ordinal,"0, 1, 2, 3, 4, 5 ...",no,11.5
+su,ordinal,"0, 1, 2, 3, 4, 5 ...",no,12.2
+rbc,binary 0/1,"?, abnormal, normal",no,38.0
+pc,binary 0/1,"?, abnormal, normal",no,16.2
+pcc,binary 0/1,"?, notpresent, present",no,1.0
+ba,binary 0/1,"?, notpresent, present",no,1.0
+bgr,numeric,"100, 101, 102, 103, 104, 105 ...",yes,11.0
+bu,numeric,"1.5, 10, 103, 106, 107, 111 ...",yes,4.8
+sc,numeric,"0.4, 0.5, 0.6, 0.7, 0.8, 0.9 ...",yes,4.2
+sod,numeric,"104, 111, 113, 114, 115, 120 ...",yes,21.8
+pot,numeric,"2.5, 2.7, 2.8, 2.9, 3.0, 3.2 ...",yes,22.0
+hemo,numeric,"10.0, 10.1, 10.2, 10.3, 10.4, 10.5 ...",yes,13.0
+pcv,numeric,"14, 15, 16, 17, 18, 19 ...",yes,17.8
+wbcc,numeric,"10200, 10300, 10400, 10500, 10700, 10800 ...",yes,26.5
+rbcc,numeric,"2.1, 2.3, 2.4, 2.5, 2.6, 2.7 ...",yes,32.8
+htn,binary 0/1,"?, no, yes",yes,0.5
+dm,binary 0/1,"?, no, yes",yes,0.5
+cad,binary 0/1,"?, no, yes",yes,0.5
+appet,binary 0/1,"?, good, poor",no,0.2
+pe,binary 0/1,"?, no, yes",no,0.2
+ane,binary 0/1,"?, no, yes",yes,0.2

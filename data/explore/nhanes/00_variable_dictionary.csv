@@ -1,0 +1,19 @@
+file,NHANES variable,meaning,unit / codes,UCI feature,what we did
+DEMO_J,SEQN,Participant ID (links all files),number,-,merge key
+DEMO_J,RIDAGEYR,Age at screening,years (80 = 80+),age,kept as is; adults >= 18 selected
+DEMO_J,RIAGENDR,"Sex: 1 = male, 2 = female",code,-,used only to compute eGFR
+BPX_J,BPXDI1-4,"Diastolic blood pressure, readings 1-4",mmHg,bp,mean of available readings
+BIOPRO_J,LBXSGL,"Glucose, serum",mg/dL,bgr,kept as is
+BIOPRO_J,LBXSBU,Blood urea NITROGEN (BUN),mg/dL,bu,x 2.14 (BUN -> urea)
+BIOPRO_J,LBXSCR,"Creatinine, serum",mg/dL,sc,kept as is; also used for eGFR
+BIOPRO_J,LBXSNASI,Sodium,mmol/L (= mEq/L),sod,kept as is
+BIOPRO_J,LBXSKSI,Potassium,mmol/L (= mEq/L),pot,kept as is
+CBC_J,LBXWBCSI,White blood cell count,1000 cells/uL,wbcc,x 1000 (-> cells/mm3)
+CBC_J,LBXRBCSI,Red blood cell count,million cells/uL,rbcc,kept as is
+CBC_J,LBXHGB,Haemoglobin,g/dL,hemo,kept as is
+CBC_J,LBXHCT,Haematocrit,%,pcv,kept as is
+ALB_CR_J,URDACT,Urine albumin-creatinine ratio (ACR),mg/g,-,used only for the CKD label
+DIQ_J,DIQ010,Doctor told you have diabetes?,"1 yes, 2 no, 3 borderline, 7 refused, 9 don't know",dm,"1->1, 2->0, others->missing"
+BPQ_J,BPQ020,Ever told you have high blood pressure?,"1 yes, 2 no, 7 refused, 9 don't know",htn,"1->1, 2->0, others->missing"
+MCQ_J,MCQ160C,Ever told you have coronary heart disease? (age 20+),"1 yes, 2 no, 7 refused, 9 don't know",cad,"1->1, 2->0, others->missing"
+MCQ_J,MCQ053,Treatment for anaemia in the past 3 months?,"1 yes, 2 no, 7 refused, 9 don't know",ane,"1->1, 2->0, others->missing"

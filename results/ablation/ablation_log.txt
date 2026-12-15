@@ -1,0 +1,145 @@
+Ablation run started 2026-12-16 01:32:17
+Project folder: f:\Aiub - CSAA -Project\CKD\ckd-generalization
+Python 3.14.0 | numpy 2.5.5 | pandas 3.1.2 | scikit-learn 1.10.0 | imbalanced-learn 0.14.2 | xgboost 3.4.1
+
+--- Settings ---
+                                       value
+random seed                               42
+outer CV folds                             5
+CV repeats (UCI)                           3
+decision threshold                       0.5
+GWO wolves                                10
+GWO iterations                            15
+GWO inner folds                            3
+GWO fitness         (1 - F1) + 0.1 x LogLoss
+ARFF rows parsed: 400 | malformed rows skipped: 0
+UCI cleaned: (400, 25) | CKD = 250 | not-CKD = 150
+
+--- UCI - first 5 cleaned rows (all 24 features + class) ---
+    age    bp     sg   al   su  rbc   pc  pcc   ba    bgr    bu   sc    sod  pot  hemo   pcv    wbcc  rbcc  htn   dm  cad  appet   pe  ane  class
+0  48.0  80.0  1.020  1.0  0.0  NaN  0.0  0.0  0.0  121.0  36.0  1.2    NaN  NaN  15.4  44.0  7800.0   5.2  1.0  1.0  0.0    0.0  0.0  0.0      1
+1   7.0  50.0  1.020  4.0  0.0  NaN  0.0  0.0  0.0    NaN  18.0  0.8    NaN  NaN  11.3  38.0  6000.0   NaN  0.0  0.0  0.0    0.0  0.0  0.0      1
+2  62.0  80.0  1.010  2.0  3.0  0.0  0.0  0.0  0.0  423.0  53.0  1.8    NaN  NaN   9.6  31.0  7500.0   NaN  0.0  1.0  0.0    1.0  0.0  1.0      1
+3  48.0  70.0  1.005  4.0  0.0  0.0  1.0  1.0  0.0  117.0  56.0  3.8  111.0  2.5  11.2  32.0  6700.0   3.9  1.0  0.0  0.0    1.0  1.0  1.0      1
+4  51.0  80.0  1.010  2.0  0.0  0.0  0.0  0.0  0.0  106.0  26.0  1.4    NaN  NaN  11.6  35.0  7300.0   4.6  0.0  0.0  0.0    0.0  0.0  0.0      1
+
+--- The 9 UCI features not in FS-15 (no NHANES counterpart) ---
+                      meaning  missing %
+sg     urine specific gravity       11.8
+al        urine albumin (0-5)       11.5
+su          urine sugar (0-5)       12.2
+rbc           urine red cells       38.0
+pc                  pus cells       16.2
+pcc           pus cell clumps        1.0
+ba                   bacteria        1.0
+appet                appetite        0.2
+pe               pedal oedema        0.2
+[saved table] results/ablation/AB0_dropped_features.csv
+
+--- Feature sets ---
+        n features
+ALL-24          24
+FS-15           15
+FS-13           13
+Pipeline: IterativeImputer -> RoundBinary -> StandardScaler -> SMOTE-NC -> model (all fitted on training folds only)
+
+--- The 15 outer folds (same for ALL-24, FS-15 and FS-13) ---
+    repeat  fold  train  test  test CKD first 5 test patients
+0        1     1    320    80        50    [1, 8, 17, 19, 21]
+1        1     2    320    80        50    [2, 3, 14, 23, 26]
+2        1     3    320    80        50     [0, 4, 9, 22, 29]
+3        1     4    320    80        50     [5, 6, 7, 16, 18]
+4        1     5    320    80        50  [10, 11, 12, 13, 15]
+5        2     1    320    80        50    [3, 7, 11, 14, 15]
+6        2     2    320    80        50    [0, 6, 20, 36, 41]
+7        2     3    320    80        50   [5, 10, 13, 18, 22]
+8        2     4    320    80        50    [4, 9, 12, 25, 29]
+9        2     5    320    80        50     [1, 2, 8, 16, 17]
+10       3     1    320    80        50     [4, 6, 7, 13, 15]
+11       3     2    320    80        50    [1, 2, 12, 16, 17]
+12       3     3    320    80        50    [0, 5, 10, 18, 21]
+13       3     4    320    80        50   [8, 11, 19, 33, 41]
+14       3     5    320    80        50    [3, 9, 14, 20, 31]
+[ablation] ALL-24  done (1.5 min)
+[ablation] FS-15   done (2.9 min)
+[ablation] FS-13   done (4.2 min)
+[saved table] results/ablation/AB1_all_folds.csv
+
+--- Per-fold results (first 10 rows) ---
+  feature_set    model  repeat  fold   AUC  PR-AUC  Accuracy  Sensitivity  Specificity  Precision      F1   Brier
+0      ALL-24       LR       1     1  1.00  1.0000    0.9875         0.98          1.0        1.0  0.9899  0.0095
+1      ALL-24       DT       1     1  0.99  0.9925    0.9875         0.98          1.0        1.0  0.9899  0.0125
+2      ALL-24       RF       1     1  1.00  1.0000    0.9875         0.98          1.0        1.0  0.9899  0.0071
+3      ALL-24      XGB       1     1  1.00  1.0000    0.9875         0.98          1.0        1.0  0.9899  0.0063
+4      ALL-24      SVM       1     1  1.00  1.0000    1.0000         1.00          1.0        1.0  1.0000  0.0026
+5      ALL-24      KNN       1     1  1.00  1.0000    0.9750         0.96          1.0        1.0  0.9796  0.0150
+6      ALL-24  GWO-Ens       1     1  1.00  1.0000    0.9875         0.98          1.0        1.0  0.9899  0.0115
+7      ALL-24       LR       1     2  1.00  1.0000    1.0000         1.00          1.0        1.0  1.0000  0.0041
+8      ALL-24       DT       1     2  1.00  1.0000    1.0000         1.00          1.0        1.0  1.0000  0.0000
+9      ALL-24       RF       1     2  1.00  1.0000    1.0000         1.00          1.0        1.0  1.0000  0.0020
+[saved table] results/ablation/AB2_mean.csv
+[saved table] results/ablation/AB2_std.csv
+
+--- Mean ± SD over 15 folds ---
+                                 AUC           PR-AUC         Accuracy      Sensitivity      Specificity               F1            Brier
+feature_set model                                                                                                                         
+ALL-24      LR          1.0 ± 0.0002     1.0 ± 0.0001  0.9892 ± 0.0141  0.9827 ± 0.0225        1.0 ± 0.0  0.9911 ± 0.0116  0.0089 ± 0.0066
+            DT       0.9833 ± 0.0166  0.9848 ± 0.0167  0.9825 ± 0.0162      0.98 ± 0.02  0.9867 ± 0.0246  0.9859 ± 0.0131  0.0175 ± 0.0162
+            RF          1.0 ± 0.0002     1.0 ± 0.0001   0.9942 ± 0.008  0.9907 ± 0.0128        1.0 ± 0.0  0.9953 ± 0.0065  0.0066 ± 0.0052
+            XGB      0.9985 ± 0.0036  0.9993 ± 0.0016   0.9908 ± 0.011   0.988 ± 0.0147  0.9956 ± 0.0117  0.9926 ± 0.0089  0.0082 ± 0.0087
+            SVM            1.0 ± 0.0        1.0 ± 0.0  0.9958 ± 0.0077  0.9933 ± 0.0123        1.0 ± 0.0  0.9966 ± 0.0063  0.0032 ± 0.0033
+            KNN       0.996 ± 0.0091   0.997 ± 0.0068  0.9575 ± 0.0221   0.932 ± 0.0353        1.0 ± 0.0  0.9645 ± 0.0189  0.0253 ± 0.0151
+            GWO-Ens  0.9997 ± 0.0007  0.9998 ± 0.0004    0.99 ± 0.0127   0.984 ± 0.0203        1.0 ± 0.0  0.9918 ± 0.0104  0.0076 ± 0.0072
+FS-15       LR       0.9893 ± 0.0124  0.9947 ± 0.0056  0.9508 ± 0.0219   0.932 ± 0.0361  0.9822 ± 0.0278  0.9592 ± 0.0189   0.0349 ± 0.017
+            DT         0.95 ± 0.0232  0.9519 ± 0.0232  0.9508 ± 0.0224  0.9533 ± 0.0269  0.9467 ± 0.0352  0.9603 ± 0.0183  0.0492 ± 0.0224
+            RF       0.9958 ± 0.0041  0.9977 ± 0.0022  0.9675 ± 0.0205  0.9573 ± 0.0301  0.9844 ± 0.0248  0.9734 ± 0.0171  0.0258 ± 0.0118
+            XGB      0.9899 ± 0.0144  0.9947 ± 0.0072  0.9508 ± 0.0301   0.948 ± 0.0391  0.9556 ± 0.0371  0.9599 ± 0.0254  0.0364 ± 0.0262
+            SVM      0.9907 ± 0.0067  0.9953 ± 0.0034  0.9708 ± 0.0187   0.9573 ± 0.032  0.9933 ± 0.0187   0.976 ± 0.0157  0.0274 ± 0.0144
+            KNN      0.9834 ± 0.0182  0.9882 ± 0.0124  0.9425 ± 0.0279  0.9213 ± 0.0396  0.9778 ± 0.0241  0.9521 ± 0.0238  0.0431 ± 0.0224
+            GWO-Ens  0.9923 ± 0.0098   0.996 ± 0.0049  0.9583 ± 0.0215  0.9453 ± 0.0342    0.98 ± 0.0414   0.9658 ± 0.018  0.0314 ± 0.0148
+FS-13       LR        0.9866 ± 0.014  0.9934 ± 0.0065  0.9475 ± 0.0251   0.932 ± 0.0406  0.9733 ± 0.0422  0.9566 ± 0.0215  0.0407 ± 0.0196
+            DT        0.948 ± 0.0207  0.9503 ± 0.0197  0.9483 ± 0.0216   0.9493 ± 0.031  0.9467 ± 0.0303  0.9581 ± 0.0179  0.0517 ± 0.0216
+            RF       0.9913 ± 0.0097  0.9955 ± 0.0049  0.9633 ± 0.0265  0.9493 ± 0.0377  0.9867 ± 0.0276  0.9697 ± 0.0222  0.0316 ± 0.0179
+            XGB      0.9885 ± 0.0145  0.9939 ± 0.0075  0.9492 ± 0.0336    0.94 ± 0.0407  0.9644 ± 0.0367  0.9582 ± 0.0283  0.0403 ± 0.0287
+            SVM        0.99 ± 0.0086  0.9948 ± 0.0044  0.9608 ± 0.0236   0.948 ± 0.0399  0.9822 ± 0.0305  0.9677 ± 0.0199  0.0335 ± 0.0183
+            KNN      0.9815 ± 0.0184  0.9868 ± 0.0127  0.9383 ± 0.0339    0.92 ± 0.0535  0.9689 ± 0.0295  0.9484 ± 0.0292  0.0457 ± 0.0246
+            GWO-Ens  0.9889 ± 0.0101   0.9943 ± 0.005  0.9475 ± 0.0237   0.932 ± 0.0345  0.9733 ± 0.0361  0.9567 ± 0.0201  0.0378 ± 0.0178
+
+--- AUC and accuracy by model and feature set ---
+                AUC                 Accuracy                
+feature_set  ALL-24   FS-15   FS-13   ALL-24   FS-15   FS-13
+model                                                       
+LR           1.0000  0.9893  0.9866   0.9892  0.9508  0.9475
+DT           0.9833  0.9500  0.9480   0.9825  0.9508  0.9483
+RF           1.0000  0.9958  0.9913   0.9942  0.9675  0.9633
+XGB          0.9985  0.9899  0.9885   0.9908  0.9508  0.9492
+SVM          1.0000  0.9907  0.9900   0.9958  0.9708  0.9608
+KNN          0.9960  0.9834  0.9815   0.9575  0.9425  0.9383
+GWO-Ens      0.9997  0.9923  0.9889   0.9900  0.9583  0.9475
+Mean         0.9968  0.9845  0.9821   0.9857  0.9559  0.9507
+[saved table] results/ablation/AB3_summary.csv
+
+--- Paired comparison (A vs B; difference = A - B) ---
+                          mean A  mean B  mean difference  max |difference| (any model) Wilcoxon p (7 models) Wilcoxon p (105 model-folds)
+comparison      metric                                                                                                                    
+ALL-24 vs FS-15 AUC       0.9968  0.9845           0.0123                        0.0333                0.0156                     5.65e-17
+                Accuracy  0.9857  0.9560           0.0298                        0.0400                0.0156                     1.73e-17
+FS-15 vs FS-13  AUC       0.9845  0.9821           0.0024                        0.0045                0.0156                     2.58e-02
+                Accuracy  0.9560  0.9507           0.0052                        0.0108                0.0156                     2.26e-03
+[saved table] results/ablation/AB4_significance.csv
+
+--- FS-15 UCI internal AUC: main notebook vs this notebook (should match) ---
+         main notebook (R1)  this notebook  difference
+model                                                 
+LR                   0.9893         0.9893         0.0
+DT                   0.9500         0.9500         0.0
+RF                   0.9958         0.9958         0.0
+XGB                  0.9899         0.9899         0.0
+SVM                  0.9907         0.9907         0.0
+KNN                  0.9834         0.9834         0.0
+GWO-Ens              0.9923         0.9923         0.0
+[saved figure] results/ablation/FA1_all24_vs_fs15.png
+Mean UCI internal AUC: ALL-24 = 0.9968 | FS-15 = 0.9845 | FS-13 = 0.9821
+ALL-24 minus FS-15: mean +0.0123, largest for any model 0.0333, Wilcoxon p (7 models) = 0.0156, p (105 model-folds) = 5.65e-17
+Interpretation: dropping the 9 UCI-only features costs 0.012 AUC on UCI itself, while the UCI -> NHANES external AUC (0.704) is 0.280 below FS-15 internal. Feature removal explains only a small part of the gap; the rest is population shift.
+Run finished 2026-12-16 01:36:31
